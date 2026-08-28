@@ -1,0 +1,53 @@
+{
+  "task": "Task 25",
+  "release": "v2.0",
+  "timestamp": "2026-08-28T07:11:50.142799+00:00",
+  "model": {
+    "name": "placemux_intelligence_ranker",
+    "version": "2.0.0"
+  },
+  "rollout": {
+    "rollout_status": "HEALTHY",
+    "rollback_triggered": false,
+    "rollback_reasons": []
+  },
+  "live_metrics": {
+    "requests": 500,
+    "successful_requests": 496,
+    "failed_requests": 4,
+    "error_rate": 0.008,
+    "latency_p50_ms": 0.0016,
+    "latency_p95_ms": 0.0017,
+    "latency_p99_ms": 0.0018
+  },
+  "quality": {
+    "metrics": {
+      "ndcg_at_10": 0.6806,
+      "map_at_10": 0.5968,
+      "precision_at_10": 0.4821
+    },
+    "checks": {
+      "ndcg_at_10": true,
+      "map_at_10": true,
+      "precision_at_10": true
+    },
+    "status": "PASS"
+  },
+  "latency": {
+    "p95_ms": 0.0017,
+    "threshold_ms": 150.0,
+    "status": "PASS"
+  },
+  "errors": {
+    "error_rate": 0.008,
+    "threshold": 0.05,
+    "status": "PASS"
+  },
+  "fairness": {
+    "status": "PASS_WITH_MONITORING",
+    "critical_breach": false,
+    "monitoring_required": true,
+    "evaluation": "PASS"
+  },
+  "monitoring_status": "PASS"
+}

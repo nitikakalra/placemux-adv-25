@@ -1,0 +1,116 @@
+{
+  "task": "Task 25",
+  "phase": "Phase 3",
+  "release": "v2.0",
+  "model": {
+    "name": "placemux_intelligence_ranker",
+    "version": "2.0.0"
+  },
+  "real_data": {
+    "resume_file": "C:\\Users\\nitik\\OneDrive\\Desktop\\placemux adv 25\\data\\Resume.csv",
+    "job_file": "C:\\Users\\nitik\\OneDrive\\Desktop\\placemux adv 25\\data\\jobs.csv",
+    "validation": {
+      "resume_records": 2484,
+      "job_records": 1167,
+      "expected_resume_records": 2484,
+      "expected_job_records": 1167,
+      "resume_count_pass": true,
+      "job_count_pass": true,
+      "real_data_status": true
+    }
+  },
+  "quality": {
+    "metrics": {
+      "ndcg_at_10": 0.6806,
+      "map_at_10": 0.5968,
+      "precision_at_10": 0.4821
+    },
+    "evaluation": {
+      "ndcg_at_10": {
+        "value": 0.6806,
+        "threshold": 0.65,
+        "status": "PASS"
+      },
+      "map_at_10": {
+        "value": 0.5968,
+        "threshold": 0.55,
+        "status": "PASS"
+      },
+      "precision_at_10": {
+        "value": 0.4821,
+        "threshold": 0.45,
+        "status": "PASS"
+      }
+    },
+    "baseline_comparison": {
+      "ndcg_at_10": {
+        "baseline": 0.65,
+        "current": 0.6806,
+        "absolute_gap": 0.0306,
+        "relative_improvement_percent": 4.71
+      },
+      "map_at_10": {
+        "baseline": 0.55,
+        "current": 0.5968,
+        "absolute_gap": 0.0468,
+        "relative_improvement_percent": 8.51
+      },
+      "precision_at_10": {
+        "baseline": 0.45,
+        "current": 0.4821,
+        "absolute_gap": 0.0321,
+        "relative_improvement_percent": 7.13
+      }
+    },
+    "status": "PASS"
+  },
+  "fairness": {
+    "status": "PASS_WITH_MONITORING",
+    "monitoring_required": true,
+    "certification_status": "PASS",
+    "reason": "Fairness passed with continued production monitoring"
+  },
+  "latency": {
+    "samples": 100,
+    "p50_ms": 0.0032,
+    "p95_ms": 0.0035,
+    "p99_ms": 0.0399,
+    "threshold_ms": 150.0,
+    "status": "PASS"
+  },
+  "cost": {
+    "baseline_inference_time_seconds": 0.897478,
+    "optimized_inference_time_seconds": 0.073989,
+    "reduction_percent": 91.76,
+    "target_reduction_percent": 50.0,
+    "status": "PASS"
+  },
+  "governance": {
+    "checks": {
+      "model_versioned": true,
+      "model_registry_tracked": true,
+      "auditability_enabled": true,
+      "automated_decision_disclosure": true,
+      "human_review_available": true,
+      "fallback_available": true,
+      "privacy_controls_present": true
+    },
+    "status": "PASS"
+  },
+  "disaster_recovery": {
+    "model_failure_simulated": true,
+    "fallback_available": true,
+    "fallback_action": "SAFE_FALLBACK",
+    "recovery_status": "PASS"
+  },
+  "certification_checks": {
+    "real_data": true,
+    "quality": true,
+    "fairness": true,
+    "latency": true,
+    "cost": true,
+    "governance": true,
+    "disaster_recovery": true
+  },
+  "final_status": "CERTIFIED_FOR_GO_LIVE"
+}

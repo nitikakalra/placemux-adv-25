@@ -1,0 +1,102 @@
+{
+  "task": "Task 25",
+  "phase": "Phase 3",
+  "release": "v2.0",
+  "report_type": "Post-Go-Live Model Health Report",
+  "generated_at": "2026-08-28T07:12:50.320879+00:00",
+  "model": {
+    "name": "placemux_intelligence_ranker",
+    "version": "2.0.0"
+  },
+  "overall_health": "HEALTHY",
+  "health_checks": {
+    "real_data": true,
+    "quality": true,
+    "fairness": true,
+    "latency": true,
+    "cost": true,
+    "governance": true,
+    "disaster_recovery": true,
+    "live_monitoring": true,
+    "rollout": true
+  },
+  "quality": {
+    "ndcg_at_10": 0.6806,
+    "map_at_10": 0.5968,
+    "precision_at_10": 0.4821,
+    "status": "PASS"
+  },
+  "fairness": {
+    "status": "PASS_WITH_MONITORING",
+    "monitoring_required": true
+  },
+  "latency": {
+    "p50_ms": 0.0016,
+    "p95_ms": 0.0017,
+    "p99_ms": 0.0018,
+    "threshold_ms": 150.0,
+    "status": "PASS"
+  },
+  "cost": {
+    "baseline_seconds": 0.897478,
+    "optimized_seconds": 0.073989,
+    "reduction_percent": 91.76,
+    "status": "PASS"
+  },
+  "live_rollout": {
+    "requests": 500,
+    "successful_requests": 496,
+    "failed_requests": 4,
+    "error_rate": 0.008,
+    "rollout_status": "HEALTHY",
+    "rollback_triggered": false
+  },
+  "governance": {
+    "status": "PASS",
+    "checks": {
+      "model_versioned": true,
+      "model_registry_tracked": true,
+      "auditability_enabled": true,
+      "automated_decision_disclosure": true,
+      "human_review_available": true,
+      "fallback_available": true,
+      "privacy_controls_present": true
+    }
+  },
+  "disaster_recovery": {
+    "status": "PASS",
+    "fallback": "SAFE_FALLBACK"
+  },
+  "roadmap": [
+    {
+      "priority": "P1",
+      "area": "Production telemetry",
+      "action": "Connect monitoring to persistent production inference logs and service-level telemetry."
+    },
+    {
+      "priority": "P1",
+      "area": "Online outcome measurement",
+      "action": "Track CTR, applications, shortlists and conversion against the certified baseline."
+    },
+    {
+      "priority": "P1",
+      "area": "Fairness monitoring",
+      "action": "Continue scheduled fairness evaluation and investigate protected-group metric changes."
+    },
+    {
+      "priority": "P2",
+      "area": "Drift detection",
+      "action": "Automate feature and prediction drift alerts with retraining review gates."
+    },
+    {
+      "priority": "P2",
+      "area": "Inference scalability",
+      "action": "Benchmark the real serving path under increasing concurrent marketplace traffic."
+    },
+    {
+      "priority": "P3",
+      "area": "Continuous certification",
+      "action": "Require a new certification cycle for material model, feature or policy changes."
+    }
+  ]
+}

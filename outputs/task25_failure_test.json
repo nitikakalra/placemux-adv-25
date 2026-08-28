@@ -1,0 +1,41 @@
+{
+  "task": "Task 25",
+  "failure_testing": [
+    {
+      "scenario": "QUALITY_BREACH",
+      "simulated_ndcg": 0.42,
+      "threshold": 0.65,
+      "breach_detected": true,
+      "expected_action": "ROLLBACK_REQUIRED",
+      "actual_action": "ROLLBACK_REQUIRED",
+      "status": "PASS"
+    },
+    {
+      "scenario": "LATENCY_BREACH",
+      "simulated_p95_ms": 275.0,
+      "threshold_ms": 150.0,
+      "breach_detected": true,
+      "expected_action": "ROLLBACK_REQUIRED",
+      "actual_action": "ROLLBACK_REQUIRED",
+      "status": "PASS"
+    },
+    {
+      "scenario": "ERROR_RATE_BREACH",
+      "simulated_error_rate": 0.12,
+      "threshold": 0.05,
+      "breach_detected": true,
+      "expected_action": "ROLLBACK_REQUIRED",
+      "actual_action": "ROLLBACK_REQUIRED",
+      "status": "PASS"
+    },
+    {
+      "scenario": "MODEL_UNAVAILABLE",
+      "model_available": false,
+      "fallback_used": true,
+      "expected_action": "SAFE_FALLBACK",
+      "actual_action": "SAFE_FALLBACK",
+      "status": "PASS"
+    }
+  ],
+  "overall_status": "PASS"
+}
